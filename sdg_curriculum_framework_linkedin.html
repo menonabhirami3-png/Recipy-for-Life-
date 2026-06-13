@@ -1,0 +1,505 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+
+  .lk-wrap {
+    font-family: 'DM Sans', sans-serif;
+    background: #0A2540;
+    color: #fff;
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .lk-header {
+    background: linear-gradient(135deg, #0A2540 0%, #1B4F72 100%);
+    padding: 36px 40px 28px;
+    position: relative;
+    border-bottom: 3px solid #27AE60;
+  }
+
+  .lk-header-badge {
+    display: inline-block;
+    background: #27AE60;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .lk-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+
+  .lk-title span {
+    color: #F39C12;
+  }
+
+  .lk-subtitle {
+    font-size: 13px;
+    color: #aac8e8;
+    margin: 0;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .lk-sdg-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .lk-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #dce8f5;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .lk-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #27AE60;
+    padding: 20px 40px 10px;
+    background: #0d2e4d;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .lk-table-header {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr 1fr;
+    gap: 0;
+    background: #0d2e4d;
+    border-bottom: 2px solid #27AE60;
+    padding: 10px 40px;
+  }
+
+  .lk-th {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #7fb3d3;
+  }
+
+  .lk-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr 1fr;
+    gap: 0;
+    padding: 16px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .lk-row:hover {
+    background: rgba(255,255,255,0.04);
+  }
+
+  .lk-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .lk-step-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .lk-num {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .lk-step-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+
+  .lk-step-sub {
+    font-size: 11px;
+    color: #7fb3d3;
+    line-height: 1.4;
+  }
+
+  .lk-cell {
+    font-size: 12px;
+    color: #c2d9ed;
+    line-height: 1.5;
+    padding-right: 12px;
+  }
+
+  .lk-cell ul {
+    margin: 0;
+    padding-left: 14px;
+  }
+
+  .lk-cell li {
+    margin-bottom: 3px;
+    color: #b0cce3;
+  }
+
+  .lk-sdg-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .lk-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 8px;
+  }
+
+  .tag-green  { background: #1a5c2e; color: #6edc97; }
+  .tag-blue   { background: #103d6b; color: #6ab4f5; }
+  .tag-orange { background: #6b3410; color: #f5a56a; }
+  .tag-teal   { background: #0d4a42; color: #5dd9c0; }
+  .tag-purple { background: #3a1a6e; color: #c09af5; }
+  .tag-red    { background: #6b1a1a; color: #f58080; }
+
+  .lk-smart {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    padding: 20px 40px 28px;
+    background: #0b2640;
+  }
+
+  .lk-smart-card {
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .lk-smart-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .lk-smart-word {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .lk-smart-desc {
+    font-size: 10px;
+    line-height: 1.45;
+    opacity: 0.75;
+  }
+
+  .lk-footer {
+    background: #071d30;
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid #27AE60;
+  }
+
+  .lk-footer-brand {
+    font-size: 11px;
+    color: #5a8faf;
+    font-weight: 500;
+  }
+
+  .lk-footer-quote {
+    font-size: 11px;
+    color: #F39C12;
+    font-style: italic;
+  }
+
+  .lk-icon-circle {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+</style>
+
+<div class="lk-wrap">
+
+  <div class="lk-header">
+    <div class="lk-header-badge">📘 SDG-Integrated Curriculum Framework · Phase One</div>
+    <h1 class="lk-title">FROM <span>CLASSROOM</span><br>TO THE FIELD</h1>
+    <p class="lk-subtitle">A national higher education framework embedding sustainable development directly into student learning, internship, and community action.</p>
+    <div class="lk-sdg-pills">
+      <span class="lk-pill">🎓 SDG 4 · Quality Education</span>
+      <span class="lk-pill">💼 SDG 8 · Decent Work</span>
+      <span class="lk-pill">🤝 SDG 17 · Partnerships</span>
+      <span class="lk-pill">🌱 SDG 13 · Climate Action</span>
+      <span class="lk-pill">⚡ SDG 7 · Clean Energy</span>
+      <span class="lk-pill">🏙️ SDG 11 · Sustainable Cities</span>
+    </div>
+  </div>
+
+  <div class="lk-section-title">▶ Six Action Steps: Building the Bridge Between Academia and Impact</div>
+
+  <div class="lk-table-header">
+    <div class="lk-th">Action Step</div>
+    <div class="lk-th">What Students Do</div>
+    <div class="lk-th">Key Outcomes</div>
+    <div class="lk-th">SDG Alignment</div>
+  </div>
+
+  <div class="lk-row">
+    <div class="lk-step-label">
+      <div class="lk-num" style="background:#1a5c2e; color:#6edc97;">1</div>
+      <div>
+        <div class="lk-step-name">Institutional Partnership &amp; Field Internship</div>
+        <div class="lk-step-sub">Self-selected, digitally matched</div>
+      </div>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Browse curated partner databank</li>
+        <li>Self-select organisations by interest</li>
+        <li>Real-time digital placement portal</li>
+        <li>Screening interviews for readiness</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Placed in professional environments</li>
+        <li>Interview &amp; communication skills</li>
+        <li>Min. 2 active org. partnerships/year</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <div class="lk-sdg-tags">
+        <span class="lk-tag tag-green">SDG 4</span>
+        <span class="lk-tag tag-blue">SDG 8</span>
+        <span class="lk-tag tag-teal">SDG 17</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lk-row">
+    <div class="lk-step-label">
+      <div class="lk-num" style="background:#103d6b; color:#6ab4f5;">2</div>
+      <div>
+        <div class="lk-step-name">Semester Action Report (SAR)</div>
+        <div class="lk-step-sub">Graded portfolio each semester</div>
+      </div>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Document field activities &amp; challenges</li>
+        <li>Reflect on SDG dimensions addressed</li>
+        <li>Final-year defence before faculty panel</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Professional portfolio artefact</li>
+        <li>Public speaking &amp; confidence</li>
+        <li>Graded academic assessment</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <div class="lk-sdg-tags">
+        <span class="lk-tag tag-green">SDG 4</span>
+        <span class="lk-tag tag-purple">SDG 16</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lk-row">
+    <div class="lk-step-label">
+      <div class="lk-num" style="background:#3a1a6e; color:#c09af5;">3</div>
+      <div>
+        <div class="lk-step-name">Student-Led Community Initiatives</div>
+        <div class="lk-step-sub">Self-conceptualised projects</div>
+      </div>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Lead environmental or health drives</li>
+        <li>Run digital literacy programmes</li>
+        <li>Organise civic sensitisation events</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Leadership &amp; creativity experience</li>
+        <li>Direct community well-being impact</li>
+        <li>Institutional visibility</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <div class="lk-sdg-tags">
+        <span class="lk-tag tag-teal">SDG 3</span>
+        <span class="lk-tag tag-orange">SDG 10</span>
+        <span class="lk-tag tag-blue">SDG 11</span>
+        <span class="lk-tag tag-green">SDG 13</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lk-row">
+    <div class="lk-step-label">
+      <div class="lk-num" style="background:#6b3410; color:#f5a56a;">4</div>
+      <div>
+        <div class="lk-step-name">Professional Networking &amp; Mentorship</div>
+        <div class="lk-step-sub">Min. 1 interaction per semester</div>
+      </div>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Guest lectures &amp; industry visits</li>
+        <li>Paired with a professional mentor</li>
+        <li>Structured networking sessions</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Clarity on career pathways</li>
+        <li>Employer expectations insight</li>
+        <li>Sector-specific competencies</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <div class="lk-sdg-tags">
+        <span class="lk-tag tag-green">SDG 4</span>
+        <span class="lk-tag tag-blue">SDG 8</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lk-row">
+    <div class="lk-step-label">
+      <div class="lk-num" style="background:#0d4a42; color:#5dd9c0;">5</div>
+      <div>
+        <div class="lk-step-name">Resource Conservation Projects</div>
+        <div class="lk-step-sub">Mandatory SDG-linked deliverable</div>
+      </div>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Waste audits &amp; energy initiatives</li>
+        <li>SME support via digital tools</li>
+        <li>Livelihood training for communities</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Measurable environmental value</li>
+        <li>Local economic development</li>
+        <li>Green campus initiatives</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <div class="lk-sdg-tags">
+        <span class="lk-tag tag-red">SDG 1</span>
+        <span class="lk-tag tag-orange">SDG 7</span>
+        <span class="lk-tag tag-teal">SDG 12</span>
+        <span class="lk-tag tag-green">SDG 13</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lk-row">
+    <div class="lk-step-label">
+      <div class="lk-num" style="background:#6b1a1a; color:#f58080;">6</div>
+      <div>
+        <div class="lk-step-name">Inter-Institutional Knowledge Platform</div>
+        <div class="lk-step-sub">Living digital repository</div>
+      </div>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Share SAR summaries &amp; case studies</li>
+        <li>Access mentor profiles &amp; SDG metrics</li>
+        <li>Freemium model; discounts for top performers</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <ul>
+        <li>Cross-institution replication</li>
+        <li>Collective SDG impact monitoring</li>
+        <li>Sustainable programme funding</li>
+      </ul>
+    </div>
+    <div class="lk-cell">
+      <div class="lk-sdg-tags">
+        <span class="lk-tag tag-green">SDG 4</span>
+        <span class="lk-tag tag-blue">SDG 9</span>
+        <span class="lk-tag tag-teal">SDG 17</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lk-section-title">▶ Every Indicator Must Follow the SMART Criteria</div>
+
+  <div class="lk-smart">
+    <div class="lk-smart-card" style="background:#12314d;">
+      <div class="lk-smart-letter" style="color:#6ab4f5;">S</div>
+      <div class="lk-smart-word" style="color:#6ab4f5;">Specific</div>
+      <div class="lk-smart-desc" style="color:#aac8e8;">Define the target group, action, and expected change clearly</div>
+    </div>
+    <div class="lk-smart-card" style="background:#1a3d1a;">
+      <div class="lk-smart-letter" style="color:#6edc97;">M</div>
+      <div class="lk-smart-word" style="color:#6edc97;">Measurable</div>
+      <div class="lk-smart-desc" style="color:#a8d8a8;">Quantifiable using percentages, counts, or ratios</div>
+    </div>
+    <div class="lk-smart-card" style="background:#4a2e0a;">
+      <div class="lk-smart-letter" style="color:#f5c86a;">A</div>
+      <div class="lk-smart-word" style="color:#f5c86a;">Achievable</div>
+      <div class="lk-smart-desc" style="color:#e8d0a0;">Realistic within available resources, time, and budget</div>
+    </div>
+    <div class="lk-smart-card" style="background:#2e0a3a;">
+      <div class="lk-smart-letter" style="color:#c09af5;">R</div>
+      <div class="lk-smart-word" style="color:#c09af5;">Relevant</div>
+      <div class="lk-smart-desc" style="color:#c8b8e8;">Directly aligned with the SDG output being measured</div>
+    </div>
+    <div class="lk-smart-card" style="background:#3a1010;">
+      <div class="lk-smart-letter" style="color:#f58080;">T</div>
+      <div class="lk-smart-word" style="color:#f58080;">Time-bound</div>
+      <div class="lk-smart-desc" style="color:#e8b8b8;">Clear deadlines tied to semester or academic year</div>
+    </div>
+  </div>
+
+  <div class="lk-footer">
+    <div class="lk-footer-brand">#SDGs · #HigherEducation · #SustainableDevelopment · #YouthLeadership</div>
+    <div class="lk-footer-quote">"Education is the most powerful weapon to change the world."</div>
+  </div>
+
+</div>
